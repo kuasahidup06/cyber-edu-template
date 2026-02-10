@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Panduan Evolusi Linux di Cybersecurity & Tools Pentesting 2026 - Kali, Nmap, Wireshark, Metasploit">
+    <meta name="keywords" content="Kali Linux, Nmap, Wireshark, Metasploit, ethical hacking, cybersecurity tools">
+    <title>Evolusi Linux & Keamanan Jaringan</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --white: #ffffff;
+            --dark-bg: #1a1a1a;
+            --dark-text: #e0e0e0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark {
+            --bg-color: var(--dark-bg);
+            --text-color: var(--dark-text);
+            --white: #121212;
+        }
+        header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&q=80&w=1000') no-repeat center center/cover;
+            color: var(--white);
+            padding: 100px 20px;
+            text-align: center;
+        }
+        nav {
+            background: var(--primary-color);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .links a {
+            color: var(--white);
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+        #theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .card {
+            background: var(--white);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .card.visible { opacity: 1; transform: translateY(0); }
+        h2 { color: var(--primary-color); border-bottom: 3px solid var(--accent-color); padding-bottom: 10px; }
+        .timeline-item {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .timeline-item.visible { opacity: 1; transform: translateY(0); }
+        .timeline-item::before {
+            content: ''; width: 12px; height: 12px; background: var(--accent-color); border-radius: 50%;
+            position: absolute; left: -8px; top: 5px;
+        }
+        .distro-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 20px; }
+        .distro-item {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .distro-item img { width: 60px; height: 60px; margin-bottom: 10px; }
+        #search-bar { margin: 20px 0; padding: 10px; width: 100%; max-width: 400px; font-size: 1rem; }
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        .social-links a { color: white; margin: 0 10px; font-size: 1.5rem; text-decoration: none; }
+        .citation { font-size: 0.85rem; color: #7f8c8d; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="links">
+            <a href="#home">Home</a>
+            <a href="#distribusi">Distribusi</a>
+            <a href="#sejarah">Timeline Alat</a>
+            <a href="#keamanan">Cybersecurity</a>
+        </div>
+        <button id="theme-toggle">🌙 Dark Mode</button>
+    </div>
+</nav>
+
+<header id="home">
+    <h1>Sejarah & Evolusi Linux di Dunia Keamanan Jaringan</h1>
+    <p>Menjelajahi peran krusial Linux sebagai fondasi analisis jaringan modern.</p>
+</header>
+
+<div class="container">
+    <input type="text" id="search-bar" placeholder="Cari tools atau kata kunci...">
+
+    <section id="distribusi">
+        <div class="card">
+            <h2>Ekosistem Linux Modern</h2>
+            <p>Linux dikembangkan secara independen dari platform dan tersedia dalam berbagai distribusi utama yang mendukung analisis jaringan secara profesional. Berikut adalah beberapa distribusi Linux terkemuka:</p>
+            <div class="distro-list">
+                <div class="distro-item"><img src="https://1000logos.net/wp-content/uploads/2023/04/Debian-logo.png" alt="Debian">Debian GNU/Linux</div>
+                <div class="distro-item"><img src="https://www.vhv.rs/dpng/d/73-734929_ubuntu-desktop-logo-hd-png-download.png" alt="Ubuntu">Ubuntu</div>
+                <div class="distro-item"><img src="https://www.vhv.rs/dpng/d/482-4821421_kali-linux-logo-transparent-line-art-hd-png.png" alt="Kali Linux">Kali Linux</div>
+                <div class="distro-item"><img src="https://via.placeholder.com/60?text=Fedora" alt="Fedora">Fedora</div>
+                <div class="distro-item"><img src="https://via.placeholder.com/60?text=Arch" alt="Arch Linux">Arch Linux</div>
+                <div class="distro-item"><img src="https://via.placeholder.com/60?text=Red+Hat" alt="Red Hat">Red Hat</div>
+            </div>
+            <p style="margin-top:20px;">Distribusi seperti <strong>Kali Linux</strong> dan <strong>Parrot Security OS</strong> dirancang khusus dengan fokus pada keamanan digital dan uji penetrasi.</p>
+        </div>
+    </section>
+
+    <section id="sejarah">
+        <div class="card">
+            <h2>Garis Waktu Inovasi Alat di Linux</h2>
+            <p>Linux telah menjadi rumah bagi pengembangan perangkat lunak jaringan legendaris yang mendefinisikan standar industri saat ini:</p>
+            <div class="timeline-item">
+                <strong>1997: Kelahiran Nmap</strong>
+                <p>Gordon Lyon (Fyodor) merilis Nmap (Network Mapper), yang kini menjadi raja tak terbantahkan untuk alat reconnaissance jaringan di dunia.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>1998: Era Ethereal (Wireshark)</strong>
+                <p>Gerald Combs merilis versi pertama aplikasi network protocol analyzer bernama "Ethereal". Pada tahun 2006, proyek ini berganti nama menjadi <strong>Wireshark</strong> karena masalah hak cipta.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>2003: Metasploit Framework</strong>
+                <p>H. D. Moore menciptakan Metasploit sebagai alat jaringan portabel menggunakan bahasa Perl, sebelum akhirnya ditulis ulang seluruhnya dalam bahasa Ruby pada tahun 2007.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tambahan: Section Rekomendasi Tools 2026 -->
+    <section id="rekomendasi">
+        <div class="card">
+            <h2>Rekomendasi Tools Cybersecurity 2026</h2>
+            <p>Update terkini tools populer untuk pentesting & analisis jaringan (berdasar tren 2026):</p>
+            <ul>
+                <li><strong>Nmap</strong>: Versi terbaru support AI-assisted scanning & cloud targets.</li>
+                <li><strong>Wireshark</strong>: Enhanced TLS 1.3 decryption & AI packet filtering.</li>
+                <li><strong>Metasploit</strong>: Integrasi exploit AI-generated & better cloud support.</li>
+                <li><strong>Burp Suite</strong>: Top untuk web vuln, dengan AI automation.</li>
+                <li><strong>Nessus</strong>: Vulnerability scanner enterprise-grade.</li>
+                <li><strong>FFUF / Empire</strong>: Tools baru untuk fuzzing & post-exploitation.</li>
+            </ul>
+            <p>Untuk tutorial, cek channel resmi atau TryHackMe/HackTheBox.</p>
+        </div>
+    </section>
+
+    <section id="keamanan">
+        <div class="card">
+            <h2>Linux & Standar Keamanan Siber</h2>
+            <p>Dalam dunia profesional, Linux digunakan untuk menjalankan pengujian keamanan tingkat lanjut menggunakan metode seperti <strong>Penetration Testing Execution Standard (PTES)</strong>.</p>
+            <ul>
+                <li><strong>Wireshark:</strong> Digunakan untuk menangkap dan menganalisis lalu lintas data secara rinci pada antarmuka jaringan LAN/WLAN di Linux.</li>
+                <li><strong>Aircrack-ng:</strong> Suite perangkat lunak untuk deteksi, packet sniffing, dan pemecahan kunci WEP/WPA pada jaringan nirkabel berbasis Linux.</li>
+                <li><strong>Metasploit:</strong> Platform untuk mengembangkan dan mengeksekusi kode eksploitasi terhadap target sistem jarak jauh.</li>
+            </ul>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>&copy; 2026 Portal Sejarah Alat Linux. Data dihimpun dari sumber dokumentasi teknis terbuka.</p>
+    <div class="social-links">
+        <a href="#">Twitter</a> | <a href="#">GitHub</a> | <a href="#">YouTube</a>
+    </div>
+    <p>Newsletter: <input type="email" placeholder="Email Anda" style="padding:5px;"> <button>Subscribe</button></p>
+</footer>
+
+<script>
+// Dark Mode Toggle
+const toggle = document.getElementById('theme-toggle');
+toggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    toggle.textContent = document.body.classList.contains('dark') ? '☀️ Light Mode' : '🌙 Dark Mode';
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+});
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark');
+    toggle.textContent = '☀️ Light Mode';
+}
+
+// Fade-in on scroll
+const fadeElements = document.querySelectorAll('.card, .timeline-item');
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+});
+fadeElements.forEach(el => observer.observe(el));
+
+// Simple search
+document.getElementById('search-bar').addEventListener('input', e => {
+    const term = e.target.value.toLowerCase();
+    document.querySelectorAll('p, li, h2, strong').forEach(el => {
+        el.innerHTML = el.innerHTML.replace(/<mark>/g, '').replace(/<\/mark>/g, ''); // reset
+        if (term && el.textContent.toLowerCase().includes(term)) {
+            el.innerHTML = el.innerHTML.replace(new RegExp(term, 'gi'), match => `<mark>${match}</mark>`);
+        }
+    });
+});
+</script>
+</body>
+  </html>
